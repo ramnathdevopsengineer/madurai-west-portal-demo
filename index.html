@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madurai West Constituency Portal</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-dark: #091a2b;
+      --navy-light: #1a3b5c;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #d1fae5;
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --info: #2563eb;
+      --info-soft: #dbeafe;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 41, 66, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+
+    /* Top Civic Strip */
+    .top-strip {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      font-size: 12px;
+      padding: 6px 16px;
+    }
+    .top-strip-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-strip strong { color: var(--gold-bright); }
+
+    /* Header */
+    header {
+      background: linear-gradient(95deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+      border-bottom: 3px solid var(--gold);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fbbf24, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: #cbd5e1; margin-top: 1px; }
+    .constituency-select {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+    .constituency-select option { color: var(--text); background: #fff; }
+
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .nav-btn.active { background: var(--gold-bright); color: var(--navy-dark); font-weight: 700; }
+
+    .auth-area { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .role-pill {
+      background: var(--emerald);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .role-pill.admin { background: var(--gold-bright); color: var(--navy-dark); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #b45309; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-dark); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; border-color: var(--navy); }
+    .btn-ghost-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.24); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+    /* Main */
+    main {
+      flex: 1;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 16px 44px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--emerald-dark) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 30px; line-height: 1.2; margin-bottom: 10px; }
+    .hero h1 span { color: #fbbf24; }
+    .hero p { color: #e2e8f0; max-width: 720px; font-size: 14.5px; margin-bottom: 20px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Ministers Marquee */
+    .marquee-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 0;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .marquee-header {
+      padding: 0 20px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .marquee-header h2 { font-size: 17px; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .marquee-header span { font-size: 12px; color: var(--muted); }
+    .marquee-viewport { overflow: hidden; width: 100%; }
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      padding: 4px 16px;
+      animation: scrollMarquee 40s linear infinite;
+    }
+    .marquee-viewport:hover .marquee-track { animation-play-state: paused; }
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .minister-card {
+      width: 288px;
+      flex-shrink: 0;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .minister-card:hover { border-color: var(--gold); box-shadow: 0 4px 14px rgba(15, 41, 66, 0.08); }
+    .minister-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy), var(--emerald-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--gold);
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .minister-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .minister-info { flex: 1; min-width: 0; }
+    .minister-name { font-size: 13.5px; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .minister-dept { font-size: 11px; color: var(--emerald-dark); font-weight: 600; margin-top: 2px; line-height: 1.3; }
+    .minister-meta {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #92400e;
+      background: var(--gold-soft);
+      border: 1px solid #fde68a;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi-value { font-size: 32px; font-weight: 800; color: var(--navy); margin-top: 4px; line-height: 1.1; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .kpi-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 17px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+
+    /* Category Bar Chart */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .cat-item-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+    .bar-bg { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--navy)); border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14); }
+    .textarea { resize: vertical; min-height: 76px; }
+
+    /* Filters & Table */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+    }
+    .pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:hover td { background: #f8fafc; }
+
+    .status-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .status-Raised { background: var(--danger-soft); color: #b91c1c; }
+    .status-InProgress { background: var(--gold-soft); color: #b45309; }
+    .status-Resolved { background: var(--emerald-soft); color: #047857; }
+
+    /* Notifications Log */
+    .notif-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .notif-msg { font-size: 13px; color: var(--text); margin-top: 4px; }
+    .notif-meta { font-size: 11px; color: var(--muted); }
+
+    /* Video Hub */
+    .video-hero {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      background: var(--navy-dark);
+      color: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    @media (max-width: 880px) { .video-hero { grid-template-columns: 1fr; } }
+    .player-stage { background: #020617; display: flex; flex-direction: column; }
+    #videoCanvas { width: 100%; aspect-ratio: 16 / 9; display: block; background: #020617; }
+    .player-controls {
+      background: rgba(15, 23, 42, 0.96);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .scrubber { flex: 1; accent-color: #f59e0b; }
+    .player-meta { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .video-card.active { border: 2px solid var(--gold); background: #fffbeb; }
+    .video-card:hover { transform: translateY(-2px); border-color: var(--emerald); }
+    .version-chip {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--navy);
+      color: #fcd34d;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .cat-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #065f46;
+    }
+    .cat-chip.scheme { background: var(--info-soft); color: #1e40af; }
+    .cat-chip.upcoming { background: var(--gold-soft); color: #92400e; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 26, 43, 0.68);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.32);
+    }
+    .modal-header { background: var(--navy); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { font-size: 16px; }
+    .modal-body { padding: 20px; }
+    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 14px; }
+    .role-tab { border: none; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: transparent; color: var(--muted); }
+    .role-tab.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .demo-box { background: var(--gold-soft); border: 1px solid var(--gold-bright); border-radius: 9px; padding: 10px 12px; font-size: 12px; color: #78350f; margin-bottom: 12px; }
+    .version-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+    .version-item.live { background: #ecfdf5; border-color: #6ee7b7; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-dark);
+      color: #fff;
+      border-left: 4px solid var(--gold-bright);
+      padding: 12px 16px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      font-size: 13px;
+      max-width: 360px;
+      z-index: 200;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #94a3b8;
+      padding: 18px 16px;
+      border-top: 3px solid var(--emerald);
+      font-size: 12px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Civic Strip -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <div><strong>Unified Madurai Digital Governance</strong> &nbsp;|&nbsp; Scalable Multi-Constituency Platform</div>
+      <div>Citizen Helpline: <strong>1800-425-6900</strong></div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#091a2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Madurai West Constituency Portal</div>
+          <div class="brand-sub">Unified Madurai Digital Governance</div>
+        </div>
+      </div>
+
+      <select id="constituencySelect" class="constituency-select" aria-label="Select Constituency">
+        <option value="Madurai West">Madurai West (Active)</option>
+        <option value="Madurai Central" disabled>Madurai Central (Coming Soon)</option>
+        <option value="Madurai North" disabled>Madurai North (Coming Soon)</option>
+        <option value="Madurai South" disabled>Madurai South (Coming Soon)</option>
+        <option value="Madurai East" disabled>Madurai East (Coming Soon)</option>
+        <option value="Thiruparankundram" disabled>Thiruparankundram (Coming Soon)</option>
+        <option value="Melur" disabled>Melur (Coming Soon)</option>
+      </select>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="home">Home</button>
+        <button class="nav-btn" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="events">Events &amp; Schemes</button>
+      </nav>
+
+      <div class="auth-area" id="authArea"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <div class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Live Constituency Portal &bull; Madurai West
+        </div>
+        <h1>Serving Citizens of <span>Madurai West</span> with Speed &amp; Transparency</h1>
+        <p>Raise civic grievances online, monitor real-time ticket progress with instant SMS &amp; Email notification logs, and watch version-controlled Events &amp; Government Scheme video feeds directly inside the portal.</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" data-nav="dashboard">Open Grievance Dashboard</button>
+          <button class="btn btn-emerald" data-nav="events">Explore Events &amp; Video Hub</button>
+        </div>
+      </div>
+
+      <!-- Ministers & Departments Marquee (Pre-populated directly in HTML + JS backed) -->
+      <div class="marquee-section">
+        <div class="marquee-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            2026 Tamil Nadu Council of Ministers
+          </h2>
+          <span>Hover to pause &bull; Log in as Admin to edit names &amp; photo URLs</span>
+        </div>
+        <div class="marquee-viewport">
+          <div class="marquee-track" id="marqueeTrack">
+            <div class="minister-card"><div class="minister-avatar">CV</div><div class="minister-info"><div class="minister-name">C. Joseph Vijay</div><div class="minister-dept">Chief Minister, Public, Home &amp; General Administration</div><div class="minister-meta">TVK</div></div></div>
+            <div class="minister-card"><div class="minister-avatar">CN</div><div class="minister-info"><div class="minister-name">C. T. R. Nirmal Kumar</div><div class="minister-dept">Energy &amp; Law</div><div class="minister-meta">TVK &bull; Thiruparankundram</div></div></div>
+            <div class="minister-card"><div class="minister-avatar">PV</div><div class="minister-info"><div class="minister-name">P. Viswanathan</div><div class="minister-dept">Higher Education</div><div class="minister-meta">Melur</div></div></div>
+            <div class="minister-card"><div class="minister-avatar">NA</div><div class="minister-info"><div class="minister-name">N. Anand</div><div class="minister-dept">Rural Development &amp; Water Resources</div><div class="minister-meta">TVK</div></div></div>
+            <div class="minister-card"><div class="minister-avatar">AA</div><div class="minister-info"><div class="minister-name">Aadhav Arjuna</div><div class="minister-dept">Public Works, Highways &amp; Sports</div><div class="minister-meta">TVK</div></div></div>
+            <div class="minister-card"><div class="minister-avatar">KA</div><div class="minister-info"><div class="minister-name">Dr. K. G. Arunraj</div><div class="minister-dept">Health &amp; Family Welfare</div><div class="minister-meta">TVK</div></div></div>
+            <div class="minister-card"><div class="minister-avatar">RA</div><div class="minister-info"><div class="minister-name">Rajmohan Arumugam</div><div class="minister-dept">School Education &amp; Tamil Culture</div><div class="minister-meta">TVK</div></div></div>
+            <div class="minister-card"><div class="minister-avatar">KJ</div><div class="minister-info"><div class="minister-name">K. Jagadeshwari</div><div class="minister-dept">Social Welfare &amp; Women Empowerment</div><div class="minister-meta">TVK</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini KPI Summary on Home -->
+      <div class="kpi-grid" id="homeKpiGrid"></div>
+
+      <!-- Featured Video Preview on Home -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            Featured Events &amp; Scheme Feeds
+          </h2>
+          <button class="btn btn-outline btn-sm" data-nav="events">Open Full Video Hub &rarr;</button>
+        </div>
+        <div class="video-grid" id="homeVideoGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GRIEVANCE DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="card-header" style="margin-bottom:16px;">
+        <div>
+          <h1 style="font-size:24px;color:var(--navy);">Grievance Dashboard</h1>
+          <p style="font-size:13px;color:var(--muted);">Real-time ticket tracking, category breakdown, and automated SMS/Email notification dispatch log.</p>
+        </div>
+        <button class="btn btn-gold" id="scrollToFormBtn">+ Raise New Ticket</button>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="kpi-grid" id="dashKpiGrid"></div>
+
+      <!-- Category Breakdown Bar Chart (Pure CSS/HTML) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Tickets by Category</h2>
+          <span style="font-size:12px;color:var(--muted);">Live department distribution</span>
+        </div>
+        <div class="cat-grid" id="categoryBars"></div>
+      </div>
+
+      <!-- Tickets Table & Filters -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Constituency Tickets</h2>
+          <span id="adminTicketHint" style="font-size:12px;color:var(--muted);">Log in as Admin to change ticket status</span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-pills" id="statusFilters">
+            <button class="pill-btn active" data-filter="All">All</button>
+            <button class="pill-btn" data-filter="Raised">Raised</button>
+            <button class="pill-btn" data-filter="In Progress">In Progress</button>
+            <button class="pill-btn" data-filter="Resolved">Resolved</button>
+          </div>
+          <input id="ticketSearch" class="input" style="max-width:260px;" type="text" placeholder="Search ticket ID, ward, contact..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Issue &amp; Ward</th>
+                <th>Citizen Contact</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Admin Action</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Raise New Ticket Form -->
+      <div class="card" id="raiseTicketCard">
+        <div class="card-header">
+          <h2 class="card-title">Raise New Ticket</h2>
+          <span style="font-size:12px;color:var(--muted);">Requires citizen/guest email or phone for alerts</span>
+        </div>
+        <form id="ticketForm">
+          <div class="form-grid">
+            <div>
+              <label for="tName">Full Name *</label>
+              <input id="tName" class="input" type="text" required placeholder="e.g., Senthil Kumar" />
+            </div>
+            <div>
+              <label for="tContact">Phone Number or Email ID *</label>
+              <input id="tContact" class="input" type="text" required placeholder="9842100112 or user@email.com" />
+            </div>
+            <div>
+              <label for="tWard">Ward / Area *</label>
+              <input id="tWard" class="input" type="text" required placeholder="e.g., Ward 69" />
+            </div>
+            <div>
+              <label for="tCategory">Category *</label>
+              <select id="tCategory" class="select">
+                <option value="Water">Water</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Roads">Roads</option>
+                <option value="Sanitation">Sanitation</option>
+                <option value="Welfare">Welfare</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label for="tSubject">Issue Title *</label>
+            <input id="tSubject" class="input" type="text" required placeholder="Short summary of the civic issue" />
+          </div>
+          <div style="margin-bottom:14px;">
+            <label for="tDesc">Details *</label>
+            <textarea id="tDesc" class="textarea" required placeholder="Describe the exact location and issue..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-emerald">Submit Grievance &amp; Send Confirmation Alert</button>
+        </form>
+      </div>
+
+      <!-- Simulated SMS / Email Notification Dispatch Log -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            SMS / Email Notification Dispatch Log
+          </h2>
+          <span id="notifCountBadge" class="version-chip">0 Sent</span>
+        </div>
+        <div id="notificationsList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EVENTS & SCHEMES VIDEO HUB ==================== -->
+    <section id="tab-events" class="tab-panel">
+      <div class="card-header" style="margin-bottom:16px;">
+        <div>
+          <h1 style="font-size:24px;color:var(--navy);">Events &amp; Schemes Video Hub</h1>
+          <p style="font-size:13px;color:var(--muted);">Built-in 30fps HTML5 Canvas motion-graphics video feeds with full version control and instant rollback.</p>
+        </div>
+      </div>
+
+      <!-- Hero Now Playing Canvas Player -->
+      <div class="video-hero" id="videoHeroPlayer">
+        <div class="player-stage">
+          <canvas id="videoCanvas" width="800" height="450"></canvas>
+          <div class="player-controls">
+            <button id="playPauseBtn" class="btn btn-gold btn-sm">Pause</button>
+            <input id="scrubber" class="scrubber" type="range" min="0" max="100" value="0" aria-label="Video progress" />
+            <span id="timeLabel" style="font-family:monospace;font-size:12px;color:#e2e8f0;white-space:nowrap;">00:00 / 00:30</span>
+          </div>
+        </div>
+        <div class="player-meta">
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+              <span id="heroVideoCat" class="cat-chip">Past Event</span>
+              <span id="heroVideoVer" class="version-chip">v1.0</span>
+            </div>
+            <h2 id="heroVideoTitle" style="font-size:20px;line-height:1.3;margin-bottom:6px;"></h2>
+            <p id="heroVideoDate" style="font-size:12px;color:#fcd34d;font-weight:700;margin-bottom:10px;"></p>
+            <p id="heroVideoDesc" style="font-size:13.5px;color:#e2e8f0;line-height:1.55;"></p>
+            <p id="heroVideoLog" style="font-size:12px;color:#94a3b8;font-style:italic;margin-top:10px;"></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="heroVcBtn" class="btn btn-emerald btn-sm">Version History &amp; Rollback</button>
+            <button id="heroPublishBtn" class="btn btn-ghost-light btn-sm" style="display:none;">+ Publish New Version</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Feed Cards Grid -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">All Event &amp; Scheme Feeds</h2>
+          <span style="font-size:12px;color:var(--muted);">Click any card to play inside the Hero Canvas above</span>
+        </div>
+        <div class="video-grid" id="allVideosGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 Madurai West Constituency Portal &bull; Zero External Dependencies &bull; Unified Madurai Digital Governance</div>
+      <button id="resetDemoBtn" class="btn btn-ghost-light btn-sm">Reset Demo Data</button>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Portal Login</h3>
+        <button class="btn btn-ghost-light btn-sm" data-close-modal="loginModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="role-tabs">
+          <button id="roleCitizenBtn" class="role-tab active" data-role="citizen">User / Citizen</button>
+          <button id="roleAdminBtn" class="role-tab" data-role="admin">Admin Login</button>
+        </div>
+        <div id="adminDemoBox" class="demo-box" style="display:none;">
+          <strong>Demo Admin Credentials:</strong><br />
+          Email: <code>admin.west@madurai.gov.in</code> &nbsp;|&nbsp; Password: <code>admin123</code>
+        </div>
+        <form id="loginForm">
+          <div style="margin-bottom:12px;">
+            <label id="loginIdLabel" for="loginId">Email ID or Phone Number</label>
+            <input id="loginId" class="input" type="text" required placeholder="9842100112 or citizen@email.com" />
+          </div>
+          <div id="loginPassWrap" style="margin-bottom:12px;display:none;">
+            <label for="loginPass">Password</label>
+            <input id="loginPass" class="input" type="password" placeholder="Enter admin password" />
+          </div>
+          <div id="loginError" style="color:var(--danger);font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+          <button type="submit" class="btn btn-navy" style="width:100%;">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Edit Minister Modal -->
+  <div id="ministerModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Minister Portfolio</h3>
+        <button class="btn btn-ghost-light btn-sm" data-close-modal="ministerModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <form id="ministerForm">
+          <input type="hidden" id="mId" />
+          <div style="margin-bottom:10px;">
+            <label for="mName">Minister Name *</label>
+            <input id="mName" class="input" type="text" required />
+          </div>
+          <div style="margin-bottom:10px;">
+            <label for="mDept">Department / Portfolio *</label>
+            <input id="mDept" class="input" type="text" required />
+          </div>
+          <div style="margin-bottom:10px;">
+            <label for="mMeta">Party / Constituency Badge</label>
+            <input id="mMeta" class="input" type="text" placeholder="e.g., TVK • Thiruparankundram" />
+          </div>
+          <div style="margin-bottom:14px;">
+            <label for="mPhoto">Photo URL (optional)</label>
+            <input id="mPhoto" class="input" type="url" placeholder="https://..." />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Save &amp; Update Marquee</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Version Control & Publish Modal -->
+  <div id="versionModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="vcModalTitle">Version Control</h3>
+        <button class="btn btn-ghost-light btn-sm" data-close-modal="versionModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <div id="vcAdminFormWrap" style="display:none;margin-bottom:16px;padding:14px;background:var(--gold-soft);border:1px solid var(--gold-bright);border-radius:10px;">
+          <h4 style="font-size:13px;color:#78350f;margin-bottom:10px;">Publish New Video Version</h4>
+          <form id="newVersionForm">
+            <div class="form-grid" style="grid-template-columns:1fr 2fr;">
+              <div>
+                <label for="vTag">Version Tag *</label>
+                <input id="vTag" class="input" type="text" required placeholder="v2.1" />
+              </div>
+              <div>
+                <label for="vTitle">Updated Title *</label>
+                <input id="vTitle" class="input" type="text" required />
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label for="vDesc">Summary *</label>
+              <input id="vDesc" class="input" type="text" required />
+            </div>
+            <div class="form-grid" style="grid-template-columns:2fr 1fr;">
+              <div>
+                <label for="vLog">Changelog Note *</label>
+                <input id="vLog" class="input" type="text" required placeholder="What changed in this version?" />
+              </div>
+              <div>
+                <label for="vTheme">Theme Color</label>
+                <input id="vTheme" class="input" type="color" value="#059669" style="height:38px;padding:3px;" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-navy btn-sm">Publish New Version</button>
+          </form>
+        </div>
+        <h4 style="font-size:12px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Revision History</h4>
+        <div id="vcHistoryList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const STORAGE_KEY = 'madurai_west_portal_v8';
+      const CATEGORIES = ['Water', 'Electricity', 'Roads', 'Sanitation', 'Welfare'];
+
+      function getInitials(name) {
+        const parts = String(name || 'TN').replace(/[^a-zA-Z\s]/g, '').trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return 'TN';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function makeSvgAvatar(initials) {
+        const safe = String(initials || 'TN').slice(0, 2).toUpperCase();
+        return '<svg width="52" height="52" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<defs><linearGradient id="av' + safe + '" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#0f2942"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>' +
+          '<circle cx="26" cy="26" r="26" fill="url(#av' + safe + ')"/>' +
+          '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-weight="800" font-size="18">' + safe + '</text>' +
+          '</svg>';
+      }
+
+      function getSeedData() {
+        return {
+          user: null,
+          activeVideoId: 'vid-1',
+          ministers: [
+            { id: 1, name: 'C. Joseph Vijay', dept: 'Chief Minister, Public, Home & General Administration', meta: 'TVK', photo: '' },
+            { id: 2, name: 'C. T. R. Nirmal Kumar', dept: 'Energy & Law', meta: 'TVK • Thiruparankundram', photo: '' },
+            { id: 3, name: 'P. Viswanathan', dept: 'Higher Education', meta: 'Melur', photo: '' },
+            { id: 4, name: 'N. Anand', dept: 'Rural Development & Water Resources', meta: 'TVK', photo: '' },
+            { id: 5, name: 'Aadhav Arjuna', dept: 'Public Works, Highways & Sports', meta: 'TVK', photo: '' },
+            { id: 6, name: 'Dr. K. G. Arunraj', dept: 'Health & Family Welfare', meta: 'TVK', photo: '' },
+            { id: 7, name: 'Rajmohan Arumugam', dept: 'School Education & Tamil Culture', meta: 'TVK', photo: '' },
+            { id: 8, name: 'K. Jagadeshwari', dept: 'Social Welfare & Women Empowerment', meta: 'TVK', photo: '' }
+          ],
+          tickets: [
+            { id: 'MW-2026-101', name: 'Kavitha M', contact: '9842100112', ward: 'Ward 69', category: 'Water', subject: 'Ward 69 Drinking Water Pipe Leak', desc: 'Main drinking water pipeline leaking near 3rd cross street causing low pressure.', status: 'In Progress', date: '2026-12-16 09:20 AM' },
+            { id: 'MW-2026-102', name: 'Suresh Babu', contact: '9789055667', ward: 'Sellur', category: 'Electricity', subject: 'Sellur Streetlight Replacement', desc: 'Four LED streetlights non-functional along Sellur main lane after dusk.', status: 'Raised', date: '2026-12-17 06:15 PM' },
+            { id: 'MW-2026-103', name: 'Meena Kumari', contact: 'meena.k@example.com', ward: 'Arasaradi', category: 'Sanitation', subject: 'Arasaradi Drainage Desilting', desc: 'Stormwater drain requires desilting ahead of weekend rain forecast.', status: 'In Progress', date: '2026-12-15 10:40 AM' },
+            { id: 'MW-2026-104', name: 'Vigneshwaran T', contact: '9443122334', ward: 'Koodal Nagar', category: 'Roads', subject: 'Koodal Nagar Road Patchwork', desc: 'Uneven road surface left after underground cable laying work.', status: 'Resolved', date: '2026-12-11 03:30 PM' },
+            { id: 'MW-2026-105', name: 'Lakshmi Narayanan', contact: 'lakshmi.n@example.com', ward: 'Kalavasal', category: 'Roads', subject: 'Kalavasal Bus Shelter Repair', desc: 'Damaged roof sheet and seating bench at Kalavasal bus stop need repair.', status: 'Raised', date: '2026-12-18 08:05 AM' },
+            { id: 'MW-2026-106', name: 'Aravindhan S', contact: '9003211445', ward: 'Vilangudi', category: 'Welfare', subject: 'Vilangudi Ration Shop Queue Token System', desc: 'Requesting digital queue tokens to reduce waiting time for senior citizens.', status: 'Resolved', date: '2026-12-09 11:00 AM' }
+          ],
+          notifications: [
+            { id: 'N-101', ticketId: 'MW-2026-104', recipient: '9443122334', channel: 'SMS', time: '2026-12-14 04:10 PM', message: 'Ticket MW-2026-104 (Koodal Nagar Road Patchwork) has been marked RESOLVED.' },
+            { id: 'N-102', ticketId: 'MW-2026-101', recipient: '9842100112', channel: 'SMS', time: '2026-12-16 02:30 PM', message: 'Ticket MW-2026-101 (Ward 69 Drinking Water Pipe Leak) is now IN PROGRESS. Field engineer assigned.' },
+            { id: 'N-103', ticketId: 'MW-2026-106', recipient: '9003211445', channel: 'SMS', time: '2026-12-12 05:00 PM', message: 'Ticket MW-2026-106 (Vilangudi Ration Shop Queue Token System) marked RESOLVED.' }
+          ],
+          videos: [
+            {
+              id: 'vid-1',
+              category: 'Past Event',
+              date: 'November 2026',
+              activeVersion: 'v2.0',
+              versions: [
+                { version: 'v2.0', title: 'Anjalai Ammal Nutrition Amudham Launch – Ward 69', desc: 'Dignified month-end nutrition support reaching 20 vulnerable families in Ward 69 through local shop tie-up.', date: '2026-12-01', log: 'v2.0 Updated Coverage & beneficiary impact summary.', theme: '#059669' },
+                { version: 'v1.0', title: 'Anjalai Ammal Nutrition Amudham – Launch Teaser', desc: 'Initial launch overview announcing the Ward 69 month-end nutrition initiative.', date: '2026-11-24', log: 'v1.0 Initial Release.', theme: '#0f2942' }
+              ]
+            },
+            {
+              id: 'vid-2',
+              category: 'Past Event',
+              date: 'December 2026',
+              activeVersion: 'v1.0',
+              versions: [
+                { version: 'v1.0', title: 'Clean Madurai West Drainage & Road Drive', desc: 'Desilting of stormwater drains and bitumen road patchwork across Arasaradi and Koodal Nagar.', date: '2026-12-08', log: 'v1.0 Initial Release.', theme: '#1d4ed8' }
+              ]
+            },
+            {
+              id: 'vid-3',
+              category: 'Government Scheme',
+              date: 'Ongoing 2026–27',
+              activeVersion: 'v1.1',
+              versions: [
+                { version: 'v1.1', title: 'Smart Youth Career & AI Empowerment Hub', desc: 'Free IT skill-building, resume clinics, and AI-assisted learning workshops for Madurai West youth.', date: '2026-12-15', log: 'v1.1 Added weekly mentorship schedule.', theme: '#0d9488' },
+                { version: 'v1.0', title: 'Youth Career Empowerment Hub Overview', desc: 'Introduction to the digital empowerment hub for students and job seekers.', date: '2026-11-18', log: 'v1.0 Initial Release.', theme: '#0f2942' }
+              ]
+            },
+            {
+              id: 'vid-4',
+              category: 'Upcoming Event',
+              date: 'January 2027',
+              activeVersion: 'v1.0',
+              versions: [
+                { version: 'v1.0', title: 'Madurai West Drinking Water 24x7 Rollout', desc: 'Planned infrastructure upgrade bringing pressurized 24x7 drinking water connections across all wards.', date: '2026-12-17', log: 'v1.0 Initial Release.', theme: '#d97706' }
+              ]
+            }
+          ]
+        };
+      }
+
+      function loadState() {
+        const seed = getSeedData();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return seed;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return seed;
+          if (!Array.isArray(parsed.ministers) || parsed.ministers.length === 0) parsed.ministers = seed.ministers;
+          if (!Array.isArray(parsed.tickets) || parsed.tickets.length === 0) parsed.tickets = seed.tickets;
+          if (!Array.isArray(parsed.notifications)) parsed.notifications = seed.notifications;
+          if (!Array.isArray(parsed.videos) || parsed.videos.length === 0) parsed.videos = seed.videos;
+          if (!parsed.activeVideoId) parsed.activeVideoId = seed.activeVideoId;
+          return parsed;
+        } catch (err) {
+          return seed;
+        }
+      }
+
+      let state = loadState();
+      let currentFilter = 'All';
+      let loginRole = 'citizen';
+      let isPlaying = true;
+      let playProgress = 0;
+      let vcVideoId = null;
+      let toastTimer = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.style.display = 'none'; }, 3500);
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.remove('open');
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+        const panel = document.getElementById('tab-' + tabId);
+        if (panel) panel.classList.add('active');
+        const btn = document.querySelector('.nav-btn[data-tab="' + tabId + '"]');
+        if (btn) btn.classList.add('active');
+        if (tabId === 'events') renderVideoHub();
+        if (tabId === 'dashboard') { renderDashboards(); renderTickets(); renderNotifications(); }
+      }
+
+      function getActiveVideo() {
+        return state.videos.find(function (v) { return v.id === state.activeVideoId; }) || state.videos[0];
+      }
+
+      function getActiveVersion(vid) {
+        return (vid && vid.versions && vid.versions.find(function (v) { return v.version === vid.activeVersion; })) || vid.versions[0];
+      }
+
+      // 1. Auth
+      function renderAuth() {
+        const area = document.getElementById('authArea');
+        if (!area) return;
+        if (!state.user) {
+          area.innerHTML =
+            '<button class="btn btn-ghost-light btn-sm" data-action="open-login" data-init-role="citizen">User Login</button>' +
+            '<button class="btn btn-gold btn-sm" data-action="open-login" data-init-role="admin">Admin Login</button>';
+        } else {
+          const cls = state.user.role === 'admin' ? 'role-pill admin' : 'role-pill';
+          area.innerHTML =
+            '<div class="user-badge"><span class="' + cls + '">' + escapeHtml(state.user.role) + '</span><span>' + escapeHtml(state.user.label) + '</span></div>' +
+            '<button class="btn btn-ghost-light btn-sm" data-action="logout">Logout</button>';
+        }
+        const hint = document.getElementById('adminTicketHint');
+        if (hint) {
+          hint.textContent = (state.user && state.user.role === 'admin')
+            ? 'Admin Mode active: Update status dropdown to send instant SMS/Email alerts'
+            : 'Log in as Admin to change ticket status';
+        }
+      }
+
+      function setLoginRole(role) {
+        loginRole = role;
+        document.getElementById('roleCitizenBtn').classList.toggle('active', role === 'citizen');
+        document.getElementById('roleAdminBtn').classList.toggle('active', role === 'admin');
+        document.getElementById('adminDemoBox').style.display = role === 'admin' ? 'block' : 'none';
+        document.getElementById('loginPassWrap').style.display = role === 'admin' ? 'block' : 'none';
+        document.getElementById('loginIdLabel').textContent = role === 'admin' ? 'Admin Email ID' : 'Email ID or Phone Number';
+        document.getElementById('loginId').value = role === 'admin' ? 'admin.west@madurai.gov.in' : '';
+        document.getElementById('loginPass').value = '';
+        document.getElementById('loginError').textContent = '';
+      }
+
+      // 2. Ministers Marquee
+      function renderMarquee() {
+        const track = document.getElementById('marqueeTrack');
+        if (!track) return;
+        const isAdmin = Boolean(state.user && state.user.role === 'admin');
+        const html = state.ministers.map(function (m) {
+          const initials = getInitials(m.name);
+          const avatar = m.photo
+            ? '<img src="' + escapeHtml(m.photo) + '" alt="' + escapeHtml(m.name) + '" data-fallback="' + initials + '" />'
+            : makeSvgAvatar(initials);
+          const editBtn = isAdmin
+            ? '<button class="btn btn-outline btn-sm" style="margin-top:6px;padding:2px 8px;font-size:11px;" data-action="edit-minister" data-id="' + m.id + '">Edit</button>'
+            : '';
+          return (
+            '<div class="minister-card">' +
+            '<div class="minister-avatar">' + avatar + '</div>' +
+            '<div class="minister-info">' +
+            '<div class="minister-name">' + escapeHtml(m.name) + '</div>' +
+            '<div class="minister-dept">' + escapeHtml(m.dept) + '</div>' +
+            (m.meta ? '<div class="minister-meta">' + escapeHtml(m.meta) + '</div>' : '') +
+            editBtn +
+            '</div></div>'
+          );
+        }).join('');
+        track.innerHTML = html + html;
+
+        track.querySelectorAll('img[data-fallback]').forEach(function (img) {
+          img.addEventListener('error', function () {
+            if (img.parentElement) img.parentElement.innerHTML = makeSvgAvatar(img.getAttribute('data-fallback'));
+          });
+        });
+      }
+
+      // 3. KPIs & Category Chart
+      function renderDashboards() {
+        const total = state.tickets.length;
+        const inProg = state.tickets.filter(function (t) { return t.status === 'In Progress'; }).length;
+        const resolved = state.tickets.filter(function (t) { return t.status === 'Resolved'; }).length;
+        const pending = state.tickets.filter(function (t) { return t.status === 'Raised'; }).length;
+        const rate = total ? Math.round((resolved / total) * 100) : 0;
+
+        const kpiHtml =
+          '<div class="kpi-card"><div><div class="kpi-label">Total Tickets Raised</div><div class="kpi-value">' + total + '</div><div class="kpi-sub">All active &amp; closed</div></div>' +
+          '<div class="kpi-icon" style="background:#dbeafe;color:#1e3a8a;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg></div></div>' +
+
+          '<div class="kpi-card"><div><div class="kpi-label" style="color:#b45309;">In Progress</div><div class="kpi-value" style="color:#d97706;">' + inProg + '</div><div class="kpi-sub">Assigned to field teams</div></div>' +
+          '<div class="kpi-icon" style="background:#fef3c7;color:#b45309;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>' +
+
+          '<div class="kpi-card"><div><div class="kpi-label" style="color:#047857;">Resolved</div><div class="kpi-value" style="color:#059669;">' + resolved + '</div><div class="kpi-sub">' + rate + '% resolution rate</div></div>' +
+          '<div class="kpi-icon" style="background:#d1fae5;color:#047857;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div></div>' +
+
+          '<div class="kpi-card"><div><div class="kpi-label" style="color:#b91c1c;">Pending Review</div><div class="kpi-value" style="color:#dc2626;">' + pending + '</div><div class="kpi-sub">Awaiting triage</div></div>' +
+          '<div class="kpi-icon" style="background:#fee2e2;color:#b91c1c;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div>';
+
+        const homeKpi = document.getElementById('homeKpiGrid');
+        const dashKpi = document.getElementById('dashKpiGrid');
+        if (homeKpi) homeKpi.innerHTML = kpiHtml;
+        if (dashKpi) dashKpi.innerHTML = kpiHtml;
+
+        const bars = document.getElementById('categoryBars');
+        if (bars) {
+          bars.innerHTML = CATEGORIES.map(function (cat) {
+            const count = state.tickets.filter(function (t) { return t.category === cat; }).length;
+            const pct = total ? Math.round((count / total) * 100) : 0;
+            return (
+              '<div><div class="cat-item-top"><span>' + escapeHtml(cat) + '</span><span>' + count + ' (' + pct + '%)</span></div>' +
+              '<div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>'
+            );
+          }).join('');
+        }
+      }
+
+      // 4. Tickets & Notifications
+      function logNotification(ticketId, recipient, message) {
+        const channel = recipient.indexOf('@') !== -1 ? 'Email' : 'SMS';
+        const time = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+        state.notifications.unshift({ id: 'N-' + Date.now(), ticketId: ticketId, recipient: recipient, channel: channel, time: time, message: message });
+      }
+
+      function renderTickets() {
+        const q = (document.getElementById('ticketSearch').value || '').toLowerCase().trim();
+        const isAdmin = Boolean(state.user && state.user.role === 'admin');
+        const filtered = state.tickets.filter(function (t) {
+          const matchStatus = currentFilter === 'All' || t.status === currentFilter;
+          const matchQ = !q ||
+            t.id.toLowerCase().indexOf(q) !== -1 ||
+            t.ward.toLowerCase().indexOf(q) !== -1 ||
+            t.subject.toLowerCase().indexOf(q) !== -1 ||
+            t.contact.toLowerCase().indexOf(q) !== -1;
+          return matchStatus && matchQ;
+        });
+
+        const tbody = document.getElementById('ticketsTableBody');
+        if (!tbody) return;
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No tickets match your filter.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered.map(function (t) {
+          const cls = 'status-' + t.status.replace(/\s+/g, '');
+          const adminCell = isAdmin
+            ? '<select class="select" style="padding:5px 8px;font-size:12px;width:128px;" data-action="status-select" data-id="' + escapeHtml(t.id) + '">' +
+              '<option value="Raised"' + (t.status === 'Raised' ? ' selected' : '') + '>Raised</option>' +
+              '<option value="In Progress"' + (t.status === 'In Progress' ? ' selected' : '') + '>In Progress</option>' +
+              '<option value="Resolved"' + (t.status === 'Resolved' ? ' selected' : '') + '>Resolved</option></select>'
+            : '<span style="font-size:11px;color:var(--muted);">View only</span>';
+          return (
+            '<tr>' +
+            '<td><strong>' + escapeHtml(t.id) + '</strong><div style="font-size:11px;color:var(--muted);">' + escapeHtml(t.date) + '</div></td>' +
+            '<td style="max-width:260px;"><strong>' + escapeHtml(t.subject) + '</strong><div style="font-size:12px;color:var(--muted);">' + escapeHtml(t.ward) + ' • ' + escapeHtml(t.desc) + '</div></td>' +
+            '<td><strong>' + escapeHtml(t.name) + '</strong><div style="font-size:11px;color:var(--muted);">' + escapeHtml(t.contact) + '</div></td>' +
+            '<td><span class="cat-chip scheme">' + escapeHtml(t.category) + '</span></td>' +
+            '<td><span class="status-badge ' + cls + '">' + escapeHtml(t.status) + '</span></td>' +
+            '<td>' + adminCell + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderNotifications() {
+        const badge = document.getElementById('notifCountBadge');
+        if (badge) badge.textContent = state.notifications.length + ' Sent';
+        const list = document.getElementById('notificationsList');
+        if (!list) return;
+        list.innerHTML = state.notifications.map(function (n) {
+          return (
+            '<div class="notif-item"><div>' +
+            '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+            '<strong style="font-family:monospace;color:var(--navy);">' + escapeHtml(n.ticketId) + '</strong>' +
+            '<span class="cat-chip">' + escapeHtml(n.channel) + '</span>' +
+            '<span class="notif-meta">to <strong>' + escapeHtml(n.recipient) + '</strong></span></div>' +
+            '<div class="notif-msg">' + escapeHtml(n.message) + '</div></div>' +
+            '<div class="notif-meta">' + escapeHtml(n.time) + '</div></div>'
+          );
+        }).join('');
+      }
+
+      // 5. Video Hub & Version Control
+      function renderVideoCard(v, jumpToEvents) {
+        const av = getActiveVersion(v);
+        const isCurrent = v.id === state.activeVideoId;
+        const chipCls = v.category === 'Upcoming Event' ? 'cat-chip upcoming' : (v.category === 'Government Scheme' ? 'cat-chip scheme' : 'cat-chip');
+        return (
+          '<div class="video-card ' + (isCurrent ? 'active' : '') + '">' +
+          '<div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;">' +
+          '<span class="' + chipCls + '">' + escapeHtml(v.category) + '</span>' +
+          '<span class="version-chip">' + escapeHtml(av.version) + '</span>' +
+          '</div>' +
+          '<h3 style="font-size:15px;color:var(--navy);margin-bottom:6px;">' + escapeHtml(av.title) + '</h3>' +
+          '<p style="font-size:12px;color:var(--muted);">' + escapeHtml(av.desc) + '</p>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button class="btn btn-navy btn-sm" data-action="play-feed" data-id="' + escapeHtml(v.id) + '" data-jump="' + (jumpToEvents ? 'true' : 'false') + '">Play Feed</button>' +
+          '<button class="btn btn-outline btn-sm" data-action="open-vc" data-id="' + escapeHtml(v.id) + '">Versions (' + v.versions.length + ')</button>' +
+          '</div></div>'
+        );
+      }
+
+      function renderVideoHub() {
+        const vid = getActiveVideo();
+        const ver = getActiveVersion(vid);
+        const isAdmin = Boolean(state.user && state.user.role === 'admin');
+
+        document.getElementById('heroVideoCat').textContent = vid.category;
+        document.getElementById('heroVideoCat').className = vid.category === 'Upcoming Event' ? 'cat-chip upcoming' : (vid.category === 'Government Scheme' ? 'cat-chip scheme' : 'cat-chip');
+        document.getElementById('heroVideoVer').textContent = ver.version;
+        document.getElementById('heroVideoTitle').textContent = ver.title;
+        document.getElementById('heroVideoDate').textContent = vid.date;
+        document.getElementById('heroVideoDesc').textContent = ver.desc;
+        document.getElementById('heroVideoLog').textContent = 'Latest changelog (' + ver.date + '): ' + ver.log;
+        document.getElementById('heroPublishBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+
+        const homeGrid = document.getElementById('homeVideoGrid');
+        if (homeGrid) homeGrid.innerHTML = state.videos.slice(0, 3).map(function (v) { return renderVideoCard(v, true); }).join('');
+        const allGrid = document.getElementById('allVideosGrid');
+        if (allGrid) allGrid.innerHTML = state.videos.map(function (v) { return renderVideoCard(v, false); }).join('');
+      }
+
+      function openVersionModal(videoId) {
+        vcVideoId = videoId;
+        const vid = state.videos.find(function (v) { return v.id === videoId; });
+        if (!vid) return;
+        const activeVer = getActiveVersion(vid);
+        const isAdmin = Boolean(state.user && state.user.role === 'admin');
+        document.getElementById('vcModalTitle').textContent = 'Version Control – ' + activeVer.title;
+        document.getElementById('vcAdminFormWrap').style.display = isAdmin ? 'block' : 'none';
+        document.getElementById('vTitle').value = activeVer.title;
+        document.getElementById('vDesc').value = activeVer.desc;
+
+        document.getElementById('vcHistoryList').innerHTML = vid.versions.map(function (ver) {
+          const isLive = ver.version === vid.activeVersion;
+          const rollback = (isAdmin && !isLive)
+            ? '<button class="btn btn-outline btn-sm" data-action="rollback-ver" data-id="' + escapeHtml(vid.id) + '" data-ver="' + escapeHtml(ver.version) + '">Rollback</button>'
+            : '';
+          return (
+            '<div class="version-item ' + (isLive ? 'live' : '') + '">' +
+            '<div><div><span class="version-chip">' + escapeHtml(ver.version) + '</span> ' +
+            '<strong style="font-size:13px;">' + escapeHtml(ver.title) + '</strong>' +
+            (isLive ? ' <span class="cat-chip" style="background:#059669;color:#fff;">LIVE</span>' : '') + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);margin-top:4px;">' + escapeHtml(ver.date) + ' — ' + escapeHtml(ver.log) + '</div></div>' +
+            rollback + '</div>'
+          );
+        }).join('');
+        openModal('versionModal');
+      }
+
+      // 30fps HTML5 Canvas Motion-Graphics Player
+      const canvas = document.getElementById('videoCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      let tick = 0;
+      let lastFrame = 0;
+
+      function fmt(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function drawFrame(ts) {
+        if (canvas && ctx && (!lastFrame || ts - lastFrame >= 33)) {
+          lastFrame = ts || 0;
+          const vid = getActiveVideo();
+          const ver = getActiveVersion(vid);
+          const dur = 30;
+          if (isPlaying) {
+            tick += 0.05;
+            playProgress = (playProgress + (100 / (dur * 30))) % 100;
+            document.getElementById('scrubber').value = String(playProgress);
+            document.getElementById('timeLabel').textContent = fmt((playProgress / 100) * dur) + ' / 00:30';
+          }
+          const w = canvas.width;
+          const h = canvas.height;
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#091a2b');
+          grad.addColorStop(1, ver.theme || '#059669');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          for (let i = 0; i < 8; i++) {
+            const px = ((i * 130 + tick * 42) % (w + 100)) - 50;
+            const py = h * 0.3 + Math.sin(tick + i * 1.1) * 55;
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
+            ctx.beginPath();
+            ctx.arc(px, py, 20 + i * 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          for (let b = 0; b < 18; b++) {
+            const bh = 16 + Math.abs(Math.sin(tick * 1.8 + b * 0.55)) * 46;
+            ctx.fillStyle = 'rgba(255,255,255,0.14)';
+            ctx.fillRect(32 + b * 41, h - 54 - bh, 22, bh);
+          }
+
+          ctx.fillStyle = isPlaying ? '#dc2626' : '#475569';
+          ctx.fillRect(28, 24, 175, 30);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.fillText((isPlaying ? 'LIVE  •  ' : 'PAUSED  •  ') + ver.version, 42, 44);
+
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(w - 178, 24, 150, 30);
+          ctx.fillStyle = '#091a2b';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.fillText('MADURAI WEST', w - 154, 44);
+
+          ctx.fillStyle = '#fde68a';
+          ctx.font = 'bold 15px sans-serif';
+          ctx.fillText(vid.category.toUpperCase() + '  |  ' + vid.date, 32, 160);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 31px sans-serif';
+          ctx.fillText(String(ver.title || '').slice(0, 40), 32, 210);
+          ctx.fillStyle = 'rgba(255,255,255,0.88)';
+          ctx.font = '16px sans-serif';
+          ctx.fillText(String(ver.desc || '').slice(0, 72), 32, 250);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fillRect(32, h - 30, w - 64, 6);
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(32, h - 30, ((w - 64) * playProgress) / 100, 6);
+        }
+        requestAnimationFrame(drawFrame);
+      }
+
+      function renderAll() {
+        renderAuth();
+        renderMarquee();
+        renderDashboards();
+        renderTickets();
+        renderNotifications();
+        renderVideoHub();
+      }
+
+      // Event Delegation
+      document.body.addEventListener('click', function (e) {
+        const target = e.target.closest('[data-tab],[data-nav],[data-action],[data-close-modal],[data-role],[data-filter]');
+        if (!target) return;
+
+        if (target.dataset.tab) return switchTab(target.dataset.tab);
+        if (target.dataset.nav) return switchTab(target.dataset.nav);
+        if (target.dataset.closeModal) return closeModal(target.dataset.closeModal);
+        if (target.dataset.role) return setLoginRole(target.dataset.role);
+
+        if (target.dataset.filter) {
+          document.querySelectorAll('#statusFilters .pill-btn').forEach(function (b) { b.classList.remove('active'); });
+          target.classList.add('active');
+          currentFilter = target.dataset.filter;
+          return renderTickets();
+        }
+
+        const action = target.dataset.action;
+        if (action === 'open-login') {
+          setLoginRole(target.dataset.initRole || 'citizen');
+          openModal('loginModal');
+        } else if (action === 'logout') {
+          state.user = null;
+          saveState();
+          renderAll();
+          showToast('Logged out successfully.');
+        } else if (action === 'edit-minister') {
+          const m = state.ministers.find(function (x) { return x.id === Number(target.dataset.id); });
+          if (m) {
+            document.getElementById('mId').value = String(m.id);
+            document.getElementById('mName').value = m.name;
+            document.getElementById('mDept').value = m.dept;
+            document.getElementById('mMeta').value = m.meta || '';
+            document.getElementById('mPhoto').value = m.photo || '';
+            openModal('ministerModal');
+          }
+        } else if (action === 'play-feed') {
+          state.activeVideoId = target.dataset.id;
+          playProgress = 0;
+          isPlaying = true;
+          document.getElementById('playPauseBtn').textContent = 'Pause';
+          saveState();
+          if (target.dataset.jump === 'true') switchTab('events');
+          else renderVideoHub();
+          document.getElementById('videoHeroPlayer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (action === 'open-vc') {
+          openVersionModal(target.dataset.id);
+        } else if (action === 'rollback-ver') {
+          const vid = state.videos.find(function (v) { return v.id === target.dataset.id; });
+          if (vid) {
+            vid.activeVersion = target.dataset.ver;
+            state.activeVideoId = vid.id;
+            playProgress = 0;
+            isPlaying = true;
+            saveState();
+            renderVideoHub();
+            openVersionModal(vid.id);
+            showToast('Rolled back live feed to ' + target.dataset.ver + '.');
+          }
+        }
+      });
+
+      document.body.addEventListener('change', function (e) {
+        const el = e.target;
+        if (el && el.dataset && el.dataset.action === 'status-select') {
+          const t = state.tickets.find(function (x) { return x.id === el.dataset.id; });
+          if (t && t.status !== el.value) {
+            t.status = el.value;
+            logNotification(t.id, t.contact, 'Ticket ' + t.id + ' (' + t.subject + ') updated to ' + el.value.toUpperCase() + '.');
+            saveState();
+            renderAll();
+            showToast(t.id + ' updated to ' + el.value + '. Alert sent to ' + t.contact + '.');
+          }
+        }
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const id = document.getElementById('loginId').value.trim();
+        const pw = document.getElementById('loginPass').value;
+        const err = document.getElementById('loginError');
+        if (loginRole === 'admin') {
+          if (id.toLowerCase() === 'admin.west@madurai.gov.in' && pw === 'admin123') {
+            state.user = { role: 'admin', label: 'Madurai West Admin', contact: id };
+            saveState();
+            closeModal('loginModal');
+            renderAll();
+            showToast('Logged in as Madurai West Admin.');
+          } else {
+            err.textContent = 'Invalid credentials. Use admin.west@madurai.gov.in / admin123';
+          }
+        } else {
+          if (!id) { err.textContent = 'Enter email or phone number.'; return; }
+          state.user = { role: 'citizen', label: id, contact: id };
+          saveState();
+          closeModal('loginModal');
+          renderAll();
+          showToast('Signed in as ' + id);
+        }
+      });
+
+      document.getElementById('ministerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const m = state.ministers.find(function (x) { return x.id === Number(document.getElementById('mId').value); });
+        if (m) {
+          m.name = document.getElementById('mName').value.trim();
+          m.dept = document.getElementById('mDept').value.trim();
+          m.meta = document.getElementById('mMeta').value.trim();
+          m.photo = document.getElementById('mPhoto').value.trim();
+          saveState();
+          renderMarquee();
+          closeModal('ministerModal');
+          showToast('Minister card updated.');
+        }
+      });
+
+      document.getElementById('ticketForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const id = 'MW-2026-' + (101 + state.tickets.length);
+        const contact = document.getElementById('tContact').value.trim();
+        const subject = document.getElementById('tSubject').value.trim();
+        const t = {
+          id: id,
+          name: document.getElementById('tName').value.trim(),
+          contact: contact,
+          ward: document.getElementById('tWard').value.trim(),
+          category: document.getElementById('tCategory').value,
+          subject: subject,
+          desc: document.getElementById('tDesc').value.trim(),
+          status: 'Raised',
+          date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+        };
+        state.tickets.unshift(t);
+        logNotification(id, contact, 'Ticket ' + id + ' (' + subject + ') registered with Madurai West Office. Status: RAISED.');
+        saveState();
+        e.target.reset();
+        renderAll();
+        showToast('Ticket ' + id + ' raised! Confirmation sent to ' + contact + '.');
+      });
+
+      document.getElementById('ticketSearch').addEventListener('input', renderTickets);
+      document.getElementById('scrollToFormBtn').addEventListener('click', function () {
+        document.getElementById('raiseTicketCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.getElementById('playPauseBtn').addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        this.textContent = isPlaying ? 'Pause' : 'Play Feed';
+      });
+      document.getElementById('scrubber').addEventListener('input', function (e) {
+        playProgress = Number(e.target.value);
+      });
+      document.getElementById('heroVcBtn').addEventListener('click', function () {
+        openVersionModal(state.activeVideoId);
+      });
+      document.getElementById('heroPublishBtn').addEventListener('click', function () {
+        openVersionModal(state.activeVideoId);
+      });
+
+      document.getElementById('newVersionForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const vid = state.videos.find(function (v) { return v.id === vcVideoId; });
+        if (!vid) return;
+        const version = document.getElementById('vTag').value.trim();
+        vid.versions.unshift({
+          version: version,
+          title: document.getElementById('vTitle').value.trim(),
+          desc: document.getElementById('vDesc').value.trim(),
+          log: document.getElementById('vLog').value.trim(),
+          date: new Date().toISOString().slice(0, 10),
+          theme: document.getElementById('vTheme').value || '#059669'
+        });
+        vid.activeVersion = version;
+        state.activeVideoId = vid.id;
+        playProgress = 0;
+        isPlaying = true;
+        saveState();
+        renderVideoHub();
+        openVersionModal(vid.id);
+        showToast('Published new live version ' + version + '.');
+      });
+
+      document.getElementById('resetDemoBtn').addEventListener('click', function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        state = getSeedData();
+        saveState();
+        renderAll();
+        showToast('Demo data restored.');
+      });
+
+      // Boot immediately
+      renderAll();
+      requestAnimationFrame(drawFrame);
+    });
+  </script>
+</body>
+</html>
